@@ -1,13 +1,20 @@
 """Lock append-only experiment results and validate continuation settings."""
 from contextlib import contextmanager
-import fcntl
+import os
 import json
 
 
 @contextmanager
 def result_writer(path, settings, indices, resume=False):
     with open(path, "a+", encoding="utf-8") as output:
-        fcntl.flock(output, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            import msvcrt
+            # Lock the same byte for every writer, including an empty file.
+            output.seek(0)
+            msvcrt.locking(output.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(output, fcntl.LOCK_EX | fcntl.LOCK_NB)
         output.seek(0)
         rows = [json.loads(line) for line in output if line.strip()]
         if rows and not resume:

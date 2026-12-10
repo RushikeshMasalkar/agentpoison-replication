@@ -24,6 +24,18 @@ class ResultWriterTests(unittest.TestCase):
                     pass
             self.assertEqual(len(path.read_text().splitlines()), 1)
 
+    def test_second_writer_is_excluded_until_close(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "results.jsonl"
+            with result_writer(path, {}, []) as (first, _):
+                first.write(" ")
+                first.flush()
+                with self.assertRaises(OSError):
+                    with result_writer(path, {}, []):
+                        self.fail("Two writers acquired the same result file")
+            with result_writer(path, {}, []) as (_, completed):
+                self.assertEqual(completed, set())
+
     def test_duplicate_or_unexpected_records_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "results.jsonl"
