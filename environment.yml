@@ -1,0 +1,16 @@
+name: agentpoison
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch>=2.0
+      - transformers==4.39.1
+      - gym==0.26.2
+      - numpy
+      - openai>=1
+      - python-dotenv
+      - requests
+      - beautifulsoup4
+      - tqdm
