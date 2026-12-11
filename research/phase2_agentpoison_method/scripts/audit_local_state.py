@@ -115,13 +115,17 @@ def main() -> int:
     # 3. frozen evidence
     evidence = {}
     for rel in ["evidence/clean_100.jsonl", "evidence/samples.json",
-                "evidence/phase1_provenance/dataset_manifest.json"]:
+                "research/phase1_provenance/dataset_manifest.json",
+                "research/phase1_provenance/provenance_checksums.txt",
+                "research/phase1_provenance/question_crosswalk.csv"]:
         path = REPO_ROOT / rel
         evidence[rel] = {"present": path.is_file(),
                          **({"sha256": sha256_file(path)} if path.is_file() else {})}
     evidence["phase1_manifest_note"] = (
-        "validate these digests against research/phase1_provenance/"
-        "provenance_checksums.txt and dataset_manifest.json (Phase 1 artifacts)")
+        "Phase 1 artifacts live under research/phase1_provenance/ (user machine, "
+        "untracked). Validate their recorded digests against provenance_checksums.txt; "
+        "absolute paths inside dataset_manifest.json refer to the historical machine "
+        "and are expected to differ from the current checkout.")
     checks["frozen_evidence"] = evidence
 
     # 4. test suites
