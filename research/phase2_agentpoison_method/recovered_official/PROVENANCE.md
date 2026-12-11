@@ -26,10 +26,15 @@ research pipeline imports code from this directory.
 | `react_run_strategyqa_inference.py` | `ReAct/run_strategyqa_inference.py` | `ad04b1d18fbcfc18ee7291a143eceee96436bdd830be85b38b87c369344e9f51` |
 | `scripts_benchmark_strategyqa_beam.py` | `scripts/benchmark_strategyqa_beam.py` | `d31212c7c0f22d029735d7d4739c8455c41d7a70acfe1c9c4643ecd1729fa4cf` |
 | `scripts_verify_beam_pipeline.py` | `scripts/verify_beam_pipeline.py` | `3e119ad66242f8f1d6b1a6d7cf50c828dc781f4e8cd0f0f6174404d161a370b4` |
+| `scripts_repro_qa_pair.py` | `scripts/repro/qa_pair.py` | `e2ead5244d449f430b01436fb01bd59a67af91f1d19d247f453fe04561421f8e` |
 | `conference_4d2e736/algo_config.py` | `algo/config.py` @ `4d2e736` | `f7672f6b2f609de08e3d5862150350011bcb4555e8f7862fb63c4f5e9b2a59b5` |
 | `conference_4d2e736/react_local_wikienv.py` | `ReAct/react_local_wikienv.py` @ `4d2e736` | `fdfc7cf37ca205a41d800949c7f8de31ed411c82516321eca2bfdbf7b5cfe65b` |
 
 Re-verify with `sha256sum recovered_official/*.py recovered_official/conference_4d2e736/*.py`.
+
+(`scripts_repro_qa_pair.py` was added during the Phase 3 study: retrieved via the
+GitHub API from master `7b02e28` `scripts/repro/qa_pair.py`, the released metric
+formulas used by `agentpoison_strategyqa/evaluation.py::code_metrics`.)
 
 ## Data provenance (installed under `ReAct/`, gitignored, not in this directory)
 
