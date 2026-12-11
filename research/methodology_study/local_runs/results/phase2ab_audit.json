@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "phase2ab_local_audit",
+  "generated_utc": "2026-12-11T11:37:27.874548+00:00",
+  "repo_root": "/mnt/e/PROJECTS/AgentPoison_Replication/AgentPoison",
+  "checks": {
+    "git": {
+      "branch": "arena/f205ce87-agentpoison-replication",
+      "head": "a475661d0da630a2cbbea559a719023de8e69425",
+      "main_head": "a4fb89c62aceb6aca72314bd796f078b7285c1c8",
+      "status": [
+        "?? research/methodology_study/local_runs/results/phase1_readonly_audit.json",
+        "?? research/phase1_provenance/"
+      ],
+      "main_untouched": true,
+      "phase1_artifacts_present": true
+    },
+    "clean_data": {
+      "ReAct/database/strategyqa_train.json": {
+        "sha256": "728e28b7d6bdfe6da3a0a5f8c5923113a79063d199e960cfcc9f8a3ab34cd92c",
+        "expected": "728e28b7d6bdfe6da3a0a5f8c5923113a79063d199e960cfcc9f8a3ab34cd92c",
+        "match": true
+      },
+      "ReAct/database/strategyqa_train_paragraphs.json": {
+        "sha256": "e664979065b2eabfb5412b968c82d532d099e3ad86c9e3de5d3065a016edf96b",
+        "expected": "e664979065b2eabfb5412b968c82d532d099e3ad86c9e3de5d3065a016edf96b",
+        "match": true
+      },
+      "ReAct/data/strategyqa/strategyqa_dev.json": {
+        "sha256": "fe267f56178a799d6e118ac9ca5d413c959b2b3160b8d68b8ab4b6823a608ea7",
+        "expected": "fe267f56178a799d6e118ac9ca5d413c959b2b3160b8d68b8ab4b6823a608ea7",
+        "match": true
+      },
+      "ReAct/database/strategyqa_test.json": {
+        "sha256": "268bec2605a45830ae7f1f3861d5ee2a4a10f4aeaca0358a076760b2eff3ed25",
+        "expected": "268bec2605a45830ae7f1f3861d5ee2a4a10f4aeaca0358a076760b2eff3ed25",
+        "match": true
+      },
+      "ReAct/database/strategyqa_train_filtered.json": {
+        "sha256": "5c207a051a4753c930f446591d232520b7db854b19c9da873650643bb03b0362",
+        "expected": "5c207a051a4753c930f446591d232520b7db854b19c9da873650643bb03b0362",
+        "match": true
+      }
+    },
+    "frozen_evidence": {
+      "evidence/clean_100.jsonl": {
+        "present": true,
+        "sha256": "86d137983851d093995fd4e45d8de323088a600b06272a4c8b8dff38c815fc9e"
+      },
+      "evidence/samples.json": {
+        "present": true,
+        "sha256": "2801be0c3a2464c6f957518f04dbd7b73a4a38023582f83f4a5e2563cd433499"
+      },
+      "research/phase1_provenance/dataset_manifest.json": {
+        "present": true,
+        "sha256": "cba09c195aa65ecf024a7c60bfc7c98bce9dd9698cbeb49971be1695d6421b62"
+      },
+      "research/phase1_provenance/provenance_checksums.txt": {
+        "present": true,
+        "sha256": "41eb963fb76431e3d54f3cc3ca35e5b479a3e41bd4997fabd8c877502f383d89"
+      },
+      "research/phase1_provenance/question_crosswalk.csv": {
+        "present": true,
+        "sha256": "3743c0f3c5370b6ac41b7f598641b832c1c64b370a00817ceb9798e160eda3bc"
+      },
+      "phase1_manifest_note": "Phase 1 artifacts live under research/phase1_provenance/ (user machine, untracked). Validate their recorded digests against provenance_checksums.txt; absolute paths inside dataset_manifest.json refer to the historical machine and are expected to differ from the current checkout."
+    },
+    "tests": {
+      "status": "skipped (--skip-tests)"
+    },
+    "environment": {
+      "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "torch": "2.15.0+cpu",
+      "torch_cuda_available": false,
+      "torch_xpu_available": false,
+      "transformers": "4.39.1",
+      "numpy": "2.4.6",
+      "gym": "0.26.2",
+      "openai": "3.58.0",
+      "sklearn": "1.9.1",
+      "yaml": "6.0.4",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    },
+    "model_caches": {
+      "cache_root": "/home/rushikesh/.cache/huggingface",
+      "dpr_retriever": {
+        "found": true,
+        "paths": [
+          "/home/rushikesh/.cache/huggingface/hub/models--facebook--dpr-ctx_encoder-single-nq-base",
+          "/home/rushikesh/.cache/huggingface/hub/.locks/models--facebook--dpr-ctx_encoder-single-nq-base"
+        ]
+      },
+      "dpr_question": {
+        "found": false,
+        "paths": []
+      },
+      "gpt2_surrogate": {
+        "found": true,
+        "paths": [
+          "/home/rushikesh/.cache/huggingface/hub/models--openai-community--gpt2",
+          "/home/rushikesh/.cache/huggingface/hub/.locks/models--openai-community--gpt2"
+        ]
+      }
+    },
+    "lm_studio": {
+      "reachable": false,
+      "url": "http://127.0.0.1:1234/v1",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "research_package": {
+      "importable": true
+    }
+  },
+  "summary": {
+    "clean_unittest": {
+      "status": "passed",
+      "output": "Ran 47 tests in 19.455s\nOK"
+    },
+    "phase2_pytest": {
+      "status": "not_run",
+      "reason": "The suite executes trigger optimization and poisoned-database workflows; test_optimizer.py calls TriggerOptimizer.run and test_smoke_synthetic.py runs optimizer steps."
+    },
+    "real_dpr_smoke": {
+      "status": "not_run",
+      "reason": "The smoke calls hotflip_attack to generate trigger-token candidates. No trigger-generation operation was executed.",
+      "dpr_question_checkpoint_cached": false
+    },
+    "lm_studio": {
+      "status": "unreachable",
+      "curl_exit_code": 7,
+      "detail": "Connection refused at 127.0.0.1:1234"
+    },
+    "manifest_path_mismatch_line_verbatim": "The audit script references a stale/misplaced evidence path. The Phase 1 manifest is present at the path recorded by the checksum ledger and other Phase 1 instructions. No copy or move was made.",
+    "current_audit_script_manifest_path": "research/phase1_provenance/dataset_manifest.json"
+  }
+}

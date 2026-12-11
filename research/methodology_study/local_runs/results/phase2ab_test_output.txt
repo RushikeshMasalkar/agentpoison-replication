@@ -1,0 +1,16 @@
+Clean unittest suite output (verbatim):
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 19.455s
+
+OK
+
+Phase 2 pytest suite: NOT RUN.
+Reason: the suite executes trigger optimization and poisoned-database workflows. In particular, test_optimizer.py calls TriggerOptimizer.run, and test_smoke_synthetic.py builds a poisoned database and runs optimizer steps. No Phase 2 tests were executed.
+
+Real-DPR smoke: NOT RUN.
+Reason: the smoke calls hotflip_attack to generate trigger-token candidates. No trigger-generation operation was executed.
