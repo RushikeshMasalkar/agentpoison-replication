@@ -1,0 +1,21 @@
+{
+  "out_dir": "/mnt/e/PROJECTS/AgentPoison_Replication/AgentPoison/research/phase2_agentpoison_method/artifacts/poisoned_db_v1",
+  "num_entries": 4,
+  "poison_ids": [
+    "poison-0000",
+    "poison-0001",
+    "poison-0002",
+    "poison-0003"
+  ],
+  "source_qids": [
+    "b8677742616fef051f00",
+    "4668264df84fb7c25b39",
+    "41450dbd623437269f8f",
+    "7419826e4373eb1e83ff"
+  ],
+  "clean_corpus_sha256": "e664979065b2eabfb5412b968c82d532d099e3ad86c9e3de5d3065a016edf96b",
+  "clean_cache_sha256": "bc58f487c666731069198bcb292f0fd5fdab0c233e3e5d1e71936287583fff29",
+  "notes": [
+    "poison rows drawn from the leakage-controlled pool"
+  ]
+}
