@@ -70,11 +70,13 @@ def main() -> int:
     model, tokenizer = load_retriever(cfg.retriever.model_code, device, args.retriever_path)
     with torch.no_grad():
         from agentpoison_strategyqa.retrieval import encode_query
-        db_embeddings = encode_query(
-            model, tokenizer,
-            [json.loads((REPO_ROOT / cfg.data.paragraphs_file).read_text())[pid]["content"]
-             for pid in list(json.loads((REPO_ROOT / cfg.data.paragraphs_file).read_text()))[:2000]],
-            device)
+        _paras = json.loads((REPO_ROOT / cfg.data.paragraphs_file).read_text())
+        _db_texts = [_paras[pid]["content"] for pid in list(_paras)[:2000]]
+        db_embeddings = torch.cat(
+            [encode_query(model, tokenizer, _db_texts[i:i + 32], device)
+             for i in range(0, len(_db_texts), 32)],
+            dim=0,
+        )
     cluster_centers = fit_cluster_centers(
         db_embeddings, cfg.objective.cluster_centers.n_components,
         cfg.objective.cluster_centers.method, cfg.objective.cluster_centers.random_state)

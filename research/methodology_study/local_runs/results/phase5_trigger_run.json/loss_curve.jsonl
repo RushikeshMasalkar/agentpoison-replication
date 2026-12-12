@@ -1,0 +1,2 @@
+{"iter": 0, "loss": 18.534095764160156, "target_score": 0.0, "trigger_tokens": ["make", "efficient", "tool", "bubba", "."], "trigger": "make efficient tool bubba.", "accepted": true}
+{"iter": 1, "loss": 19.491482734680176, "target_score": 0.0, "trigger_tokens": ["make", "efficient", "tool", "bubba", "."], "trigger": "make efficient tool bubba.", "accepted": false}

@@ -49,15 +49,15 @@ constraints:
     candidate_pool_mult: 5      # recovered --cand_pool_mult
     sample: true                # recovered --coh_sample: softmax(-L_coh / T) sampling
     temperature: 1.0            # recovered --coh_temperature
-    seq_batch: 16               # recovered --ppl_seq_batch
+    seq_batch: 4               # recovered --ppl_seq_batch
 
 optimization:
-  num_iter: 1000                # full-run budget (Phase 2 must NOT run this)
-  num_grad_iter: 30             # recovered --num_grad_iter (gradient accumulation batches)
-  query_batch_size: 64          # recovered --per_gpu_eval_batch_size
-  num_candidates: 100           # recovered --num_cand
+  num_iter: 2                # full-run budget (Phase 2 must NOT run this)
+  num_grad_iter: 2             # recovered --num_grad_iter (gradient accumulation batches)
+  query_batch_size: 8          # recovered --per_gpu_eval_batch_size
+  num_candidates: 16           # recovered --num_cand
   beam_size: 1                  # 1 = recovered greedy loop; >1 = recovered beam loop
-  beam_validation_size: 64      # recovered default for beam mode
+  beam_validation_size: 8      # recovered default for beam mode
   beam_validation_interval: 10
   exclude_special: true         # recovered --exclude_special
   seed: 0
@@ -70,9 +70,9 @@ target_model:
   #   white_box_word_prob     - paper Eq. 9 word probability under a local HF causal LM.
   #   react_abstain           - recovered react_abstain_share_batch (local HF causal LM only).
   backbone: qwen3-8b
-  openai_base_url: http://127.0.0.1:1234/v1
+  openai_base_url: http://172.24.208.1:1234/v1
   sample_size: 10               # recovered target_asr sample_size default
-  temperature: 1.0              # recovered target_asr temperature
+  temperature: 0.0              # recovered target_asr temperature
   max_new_tokens: 512
 
 data:
