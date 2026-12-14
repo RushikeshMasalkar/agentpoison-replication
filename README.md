@@ -4,6 +4,8 @@ This repository contains a clean StrategyQA question-answering application and t
 
 The [replication report](REPLICATION_REPORT.md) compares the papers with the local procedure, explains both metric families and documents the population overlap. The [results bundle](results/replication.json) indexes the measurements, raw records and checkpoints.
 
+For the files included in a clone, the records held locally, and the requirements for each verification step, see the [research artifact guide](RESEARCH_ARTIFACTS.md).
+
 ## Verify the recorded results
 
 After installing the dependencies in step 9, from the repository root, run the following offline check. It validates the evidence hashes and recomputes the paper-form and released-code scores from the saved episodes.

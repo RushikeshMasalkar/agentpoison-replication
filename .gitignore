@@ -194,7 +194,11 @@ cython_debug/
 # Offline data, provenance, generated records and model caches
 /ReAct/database/
 /ReAct/data/
-/research/provenance/
+/research/provenance/*
+!/research/provenance/REPORT.md
+!/research/provenance/hardware_assessment.md
+!/research/provenance/dataset_manifest.json
+!/research/provenance/provenance_checksums.txt
 /research/local/
 *.pkl
 /evidence/*

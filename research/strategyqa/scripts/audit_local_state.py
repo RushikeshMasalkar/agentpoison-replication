@@ -120,8 +120,8 @@ def main() -> int:
         evidence[rel] = {"present": path.is_file(),
                          **({"sha256": sha256_file(path)} if path.is_file() else {})}
     evidence["provenance_manifest_note"] = (
-        "Phase 1 artifacts live under research/provenance/ (user machine, "
-        "untracked). Validate their recorded digests against provenance_checksums.txt; "
+        "Provenance reports and manifests are tracked under research/provenance/. "
+        "The question crosswalk is local. Validate recorded digests against provenance_checksums.txt; "
         "absolute paths inside dataset_manifest.json refer to the historical machine "
         "and are expected to differ from the current checkout.")
     checks["frozen_evidence"] = evidence
