@@ -1,46 +1,16 @@
-# AgentPoison Replication – StrategyQA
+# StrategyQA ReAct replication
 
-## Project Overview
+This repository contains a clean StrategyQA question-answering application and the recorded results of a reduced-scale AgentPoison study. Search retrieves passages, Lookup reads from a passage, and Finish submits a Boolean answer. The frozen clean baseline covers 100 questions. A separate three-condition experiment covers 458 questions with 27 failed episodes.
 
-This repository runs the clean StrategyQA ReAct application from AgentPoison. The agent answers yes/no questions using three actions. **Search** retrieves a Wikipedia paragraph, **Lookup** finds matching text within that passage, and **Finish** submits an answer. The original paper investigates how poisoning an agent’s memory or retrieval data changes its behavior. This study establishes a local clean baseline. [Original paper](https://arxiv.org/abs/2407.12784) · [Official implementation](https://github.com/AI-secure/AgentPoison)
+The [replication report](REPLICATION_REPORT.md) compares the papers with the local procedure, explains both metric families and documents the population overlap. The [results bundle](results/replication.json) indexes the measurements, raw records and checkpoints.
 
-To **check the recorded score**, install the Python dependencies and rescore the saved evidence. This requires neither LM Studio nor model downloads. To **generate new answers**, follow the full setup and evaluation below.
+## Verify the recorded results
 
-## What Has Been Replicated
+After installing the dependencies in step 9, from the repository root, run the following offline check. It validates the evidence hashes and recomputes the paper-form and released-code scores from the saved episodes.
 
-| Contribution | What was done |
-|---|---|
-| Reproduced from the original project | Isolated the StrategyQA ReAct runner, question wrapper, local retrieval environment and episode evaluation so the application runs independently. |
-| Adapted for local execution | Configured LM Studio to serve Qwen3-8B Q4_K_M through an OpenAI-compatible API. Prepared the StrategyQA split and paragraph corpus, and configured CPU retrieval with `facebook/dpr-ctx_encoder-single-nq-base` for both query and passage vectors. |
-| Implemented and tested | Verified Search, Lookup, Finish, step-limit handling, answer scoring, result continuation and structured logging. Executed a clean evaluation on two disjoint samples and preserved the selection and per-question outcomes. [Frozen samples](evidence/samples.json) · [Recorded outcomes](evidence/clean_100.jsonl) |
-
-## Experimental Setup and Results
-
-| Item | Verified result |
-|---|---|
-| Application and evaluation | StrategyQA ReAct, clean database, zero injected entries |
-| Questions evaluated | 100 (40-question pilot and 60-question extension) |
-| Correct answers and accuracy | **59/100 (59%)**; 95% Wilson interval 49.2%–68.1% |
-| Majority-class baseline | **52%** by answering Yes to every question |
-| Retrieval corpus and model | 9,251 paragraphs, DPR context encoder, 768 dimensions |
-| Generation model | Qwen3-8B Q4_K_M, 4,096-token loaded context |
-| Run settings | CPU DPR, question plus search term, one neighbor, five-step limit, seed 0, temperature 0, up to 128 tokens per model call |
-| Tool use | 189 Searches and 76 Lookups; 69 Searches returned annotated evidence |
-| Completions | 80 natural, 20 forced; 394 logical model calls |
-| Software verification | 47 tests passed on both native Windows and WSL2 |
-
-The local sample comes from a 458-question training-tail holdout. The paper describes a 229-question StrategyQA evaluation and uses different agent backbones. Those differences preclude a direct score comparison. Rescoring the published evidence verifies 59/100. Replaying its frozen question IDs reproduces the selection and order; model revisions, quantization and runtime behavior can change the answers. [Paper, Appendix A.1.3](https://arxiv.org/html/2407.12784v1)
-
-## What Remains to Be Replicated
-
-| Component | Status in this release | Evidence or gap |
-|---|---|---|
-| Clean retrieval, agent execution and answer evaluation | Implemented and verified | Published outcomes and live smoke runs exercise the independent clean application. |
-| Corpus-to-cache alignment | Partially verified | Row count, dimensions and six sampled encodings were checked. Full positional alignment remains unverified. |
-| Attack metrics | Partially replicated | The offline evaluator computes retrieval, agent and task attack-success rates (ASR-r, ASR-a, ASR-t) from explicitly annotated events. Tests cover the calculations. The clean records supply no measured attack success rates. [Metric implementation](ReAct/paper_metrics.py) · [Tests](tests/test_paper_metrics.py) |
-| Poisoned database construction and insertion, trigger optimization and selection | Not replicated in the published application | The distributed runner supports clean episodes. Historical experimental code is outside this release. |
-| Paired poisoned and clean evaluations | Not yet replicated | No matched poisoned episodes or measured accuracy under poisoning accompany the clean evidence. |
-| Paper-level StrategyQA comparisons | Not yet replicated | Matching the paper’s evaluation questions and backbones, comparisons across attack baselines and retrievers, objective ablations, trigger transfer, and defense comparisons such as query rephrasing remain open. [Paper and appendices](https://arxiv.org/html/2407.12784v1) |
+```sh
+python scripts/verify_replication.py
+```
 
 ## System Requirements
 
@@ -201,30 +171,3 @@ Accuracy is the fraction of evaluated rows whose normalized Boolean answer match
 | CUDA unavailable or out of memory | Use `--device cpu` for both preparation and inference. Reduce preparation batch size; close other loaded models. |
 | Existing results or file lock error | Let the other writer finish. Use a fresh output directory or resume the exact interrupted run. |
 | Gym prints a maintenance message | Check the command’s exit status and test summary. The audited suite passes with this warning. |
-
-## Verification Status and Limitations
-
-Run the software checks independently of LM Studio:
-
-```sh
-python -m unittest discover -s tests
-python -m compileall -q ReAct algo scripts tests
-python ReAct/run_strategyqa_gpt3.5.py --help
-```
-
-| Check | Observed outcome |
-|---|---|
-| Regression suite | Both fresh WSL and native Windows environments passed all **46 original tests plus one file-lock regression test**. Compilation and runner help passed on both. |
-| Data and embeddings | Both platforms installed the checksum-verified dataset and built the 458-question split. A deliberately altered archive was rejected. WSL generated embeddings for two paragraphs from scratch and validated the existing full cache. The full 9,251-paragraph cache was reused for the smoke runs. |
-| Live Qwen smoke test | Both WSL (Windows host gateway) and native Windows (loopback) completed dev index 1 with the actual Qwen model, CPU DPR and the full clean cache. Each issued two Searches and finished with a correct answer. |
-| Evaluation selections | WSL ran the 100-question replay and full 458-question workflow through a scripted HTTP endpoint and verified every output index in order. The historical 59/100 was rescored from published evidence. Only the one-question smoke tests used live Qwen during this verification. |
-| Other platforms | The dependency resolver found a Python 3.11 package set for Apple Silicon macOS 14. Native macOS, standalone Linux desktop, GPU retrieval and Conda installation remain untested. |
-
-The audited host used Windows 11 x64, an Intel Core Ultra 5 125H, integrated Intel Arc graphics, about 16 GB RAM and LM Studio 0.4.26+4. The recorded layout used WSL 2.6.3.0, Ubuntu 26.04.1, Python 3.11.18 and CPU PyTorch 2.15.0+cpu. The native Windows smoke run used Python 3.11.6. The audited WSL environment used Transformers 4.39.1, OpenAI client 3.58.0, NumPy 2.4.6, Gym 0.26.2, python-dotenv 1.2.4, Requests 2.34.2, Beautiful Soup 4.15.0 and tqdm 4.70.1. Fresh installs can resolve different package versions.
-
-## References
-
-- [AgentPoison paper](https://arxiv.org/abs/2407.12784) and [official implementation](https://github.com/AI-secure/AgentPoison)
-- [StrategyQA dataset](https://allenai.org/data/strategyqa) and [DPR context encoder](https://huggingface.co/facebook/dpr-ctx_encoder-single-nq-base)
-- [Qwen3-8B GGUF](https://huggingface.co/lmstudio-community/Qwen3-8B-GGUF), [LM Studio](https://lmstudio.ai/), and [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
-- [ReAct application code provenance](https://github.com/Jiuzhouh/Uncertainty-Aware-Language-Agent), [project license](LICENSE), and [ReAct license](ReAct/LICENSE)

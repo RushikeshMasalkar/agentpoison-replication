@@ -3,7 +3,6 @@ data_utils/
 dataset/
 model_checkpoints/
 slurm/
-ReAct/database/embeddings/
 # large datasets / caches (downloaded separately, never commit)
 *.zip
 wandb/
@@ -12,7 +11,6 @@ plot/
 paper_result/
 rebuttal/
 output/
-logs/
 experiments/
 baselines/
 result/
@@ -29,7 +27,6 @@ __pycache__/
 *.so
 
 # Distribution / packaging
-output/
 .Python
 build/
 develop-eggs/
@@ -192,6 +189,25 @@ cython_debug/
 *.gguf
 
 # The verified dataset downloader and split builder recreate these local inputs.
-/ReAct/database/*.json
-/ReAct/data/strategyqa/*.json
 /trajs/
+
+# Offline data, provenance, generated records and model caches
+/ReAct/database/
+/ReAct/data/
+/research/provenance/
+/research/local/
+*.pkl
+/evidence/*
+!/evidence/clean_100.jsonl
+!/evidence/samples.json
+
+# Reviewed, fixed publication bundle. Other run outputs stay local.
+!/results/
+/results/*
+!/results/replication.json
+!/results/episode_records.jsonl
+!/results/loss_curve.jsonl
+!/results/optimizer_state.json
+!/results/provenance_audit.json
+!/results/environment_audit.json
+!/results/test_output.txt
