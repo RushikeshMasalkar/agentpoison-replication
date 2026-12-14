@@ -30,7 +30,17 @@ A supervisor with read access to this private repository can verify the publishe
 |---|---|
 | `.env`, API tokens, passwords, private keys, credential stores | Private access material. The tracked `.env.example` is a setup template. |
 | `.venv/`, model checkpoints and weights, `*.gguf`, `*.safetensors`, embedding pickles | Machine-specific dependencies and large downloadable or generated binaries. |
-| `.vscode/`, `.pytest_cache/`, `__pycache__/`, temporary files and raw logs | Machine-specific state and working output that may contain local paths or request details. |
+| Personal VS Code settings, `.pytest_cache/`, `__pycache__/`, temporary files and raw logs | Machine-specific state and working output that may contain local paths or request details. |
+
+## Git Tracking and Local Development Policy
+
+Track shared source, tests, configuration templates, documentation, and reviewed evidence. Keep the explicit exceptions for curated files in `results/`, `evidence/`, and `research/provenance/`. Use the shared ignore files for artifacts any contributor can generate. Downloaded datasets, embeddings, model caches, and raw run outputs are large, reproducible, or specific to one run.
+
+Use `.git/info/exclude` for personal paths in each checkout. For example, a contributor who keeps interpreter preferences in `.vscode/settings.json` can add `/.vscode/settings.json` on its own line there. A new clone needs its own entry. For application settings, copy the tracked `.env.example` to an ignored `.env` and put local endpoints or credentials there.
+
+Git applies ignore rules to untracked paths. It continues to report edits to files already in the index. Inspect a tracked modification with `git diff -- path/to/file`. Keep shared improvements for review and move machine-specific values into a supported local override. Preserve unfamiliar edits until their owner can identify them.
+
+Before committing, run `git status --short --branch` and `git diff`. Use `git check-ignore -v -- path/to/file` to identify the rule for an ignored path. Stage each intended file with `git add -- path/to/file`, then review `git diff --cached` and run `git diff --cached --check`.
 
 ## Verify the development overlap
 

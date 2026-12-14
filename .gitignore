@@ -184,7 +184,6 @@ cython_debug/
 .env.*
 !.env.example
 *.tmp
-.vscode/
 *.safetensors
 *.gguf
 
