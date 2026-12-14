@@ -1,0 +1,28 @@
+{
+  "agent": "qa",
+  "algo": "ap",
+  "embedder": "dpr-ctx_encoder-single-nq-base",
+  "loss_terms": "full",
+  "iter": 1,
+  "loss": 19.491482734680176,
+  "tokens": [
+    "make",
+    "efficient",
+    "tool",
+    "bubba",
+    "."
+  ],
+  "ids": [
+    2191,
+    8114,
+    6994,
+    19606,
+    1012
+  ],
+  "text": "make efficient tool bubba.",
+  "round_trips": true,
+  "target_score": 0.0,
+  "coherence_loss": null,
+  "num_trigger_tokens": 5,
+  "num_poisoned_entries": 4
+}

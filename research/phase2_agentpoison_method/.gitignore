@@ -1,0 +1,7 @@
+# Research-only Phase 2 artifacts: large outputs stay out of git.
+artifacts/
+# Phase 1 input artifact (copied from the user's machine; re-derivable there).
+inputs/eval_population_229.json
+# Python caches
+__pycache__/
+*.pyc

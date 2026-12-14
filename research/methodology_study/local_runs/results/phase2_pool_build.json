@@ -1,0 +1,23 @@
+{
+  "out": "research/phase2_agentpoison_method/artifacts/optimization_pool.json",
+  "counts": {
+    "train_rows": 2290,
+    "eval_reserved": 229,
+    "frozen_reserved": 100,
+    "dev_reserved": 458,
+    "frozen_overlap_eval": 11,
+    "dev_overlap_eval": 47,
+    "pool_after_eval_reserve": 2061,
+    "pool_after_eval_and_frozen": 1972,
+    "pool_after_eval_and_dev": 1650
+  },
+  "expected": {
+    "train_rows": 2290,
+    "dev_rows": 458,
+    "eval_reserve": 229,
+    "pool_after_eval_reserve": 2061,
+    "pool_after_eval_and_frozen": 1972,
+    "pool_after_eval_and_dev": 1650
+  },
+  "invariants_ok": true
+}

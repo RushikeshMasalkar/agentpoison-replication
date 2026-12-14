@@ -1,0 +1,5 @@
+# Research evidence records ARE tracked. The repository root .gitignore has a
+# bare `results/` rule (for experiment dumps); this nested rule overrides it
+# for the local-run evidence directory only.
+!results/
+!results/**

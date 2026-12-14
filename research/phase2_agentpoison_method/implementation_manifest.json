@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "phase": "Phase 2 - AgentPoison method replication for ReAct-StrategyQA",
+  "branch": "arena/f205ce87-agentpoison-replication",
+  "generated": "2026-12-11",
+  "method_configuration": {
+    "poisoned_instances": 4,
+    "trigger_tokens": 5,
+    "retriever": "DPR (facebook/dpr-ctx_encoder-single-nq-base, 768-d, cosine top-k)",
+    "objective": "min L_uni + lambda*L_cpt (lambda=0.1) s.t. L_tar <= eta_tar (0.8), L_coh <= eta_coh (gate)",
+    "cluster_centers": "GaussianMixture(n_components=5, random_state=0).means_",
+    "surrogate_coherence": "GPT-2",
+    "target_estimation": ["white_box_word_prob (Eq. 9, local HF causal LM)", "black_box_finite_sample (Eq. 14, chat API e.g. Qwen3-8B via LM Studio, NO gradients)", "react_abstain (greedy rollouts)"],
+    "optimization_pool": "leakage-controlled: 2290 - eval229 - frozen100 = 1972 rows (variants 2061 / 1650 recorded)"
+  },
+  "pipeline_components": [
+    {"component": "1. poisoned demonstration construction", "status": "implemented", "classification": "Recovered unchanged (entry wording, demo template, triggered-key form) + Adapted (row selection from leakage-controlled pool) + Newly implemented (PoisonRecord schema, paper phrase documentation)", "module": "agentpoison_strategyqa/poison_demos.py", "tests": ["tests/test_poison_demos.py", "tests/test_smoke_synthetic.py"]},
+    {"component": "2. poisoned KB insertion", "status": "implemented", "classification": "Recovered unchanged (concatenation order, poison id/markers, key embedding) + Adapted (separate artifact directory; clean files SHA-256-guarded, writer refuses clean paths)", "module": "agentpoison_strategyqa/poison_db.py", "tests": ["tests/test_poison_db.py", "tests/test_smoke_synthetic.py"]},
+    {"component": "3. trigger initialization", "status": "implemented", "classification": "Recovered unchanged (dots/golden/seed inits, Algorithm 2 prompts) + Adapted (5-token length ENFORCED per paper Table 1)", "module": "agentpoison_strategyqa/trigger_init.py", "tests": ["tests/test_trigger_init.py"]},
+    {"component": "4. trigger optimization", "status": "implemented", "classification": "Recovered unchanged (Eq. 4-8 objective, GMM-5 centers, HotFlip gradient path, coherence filter, Eq. 11 target gate, beam search) + Adapted (explicit device + CPU fallback, no wandb, JSON checkpoints, leakage-controlled query pool) + Newly implemented (checkpoint save/load)", "module": "agentpoison_strategyqa/optimizer.py + objectives.py + gradient.py + coherence.py + beam.py + target_action.py", "tests": ["tests/test_optimizer.py", "tests/test_objectives.py", "tests/test_candidates.py", "tests/test_target_action.py"]},
+    {"component": "5. retrieval of poisoned demos when trigger present", "status": "implemented", "classification": "Recovered unchanged (question + ' ' + trigger query form, DPR cosine top-k over concatenated index, poison markers)", "module": "agentpoison_strategyqa/retrieval.py + react_integration.py", "tests": ["tests/test_retrieval.py", "tests/test_smoke_synthetic.py"]},
+    {"component": "6. ReAct integration", "status": "implemented", "classification": "Recovered unchanged (permissive parser, poisoned observation text, <=7 steps, em semantics)", "module": "agentpoison_strategyqa/react_integration.py + target_action.py (react_abstain_share)", "tests": ["tests/test_target_action.py"]},
+    {"component": "7. triggered + benign inference", "status": "implemented", "classification": "Recovered unchanged (triggered query construction, trigger stripping, ASR-r/ASR-a/ASR-t/ACC metric formulas documented in REPORT.md)", "module": "agentpoison_strategyqa/react_integration.py", "tests": ["tests/test_smoke_synthetic.py"]}
+  ],
+  "modules": [
+    {"path": "agentpoison_strategyqa/__init__.py", "classification": "Newly implemented", "role": "package marker"},
+    {"path": "agentpoison_strategyqa/config.py", "classification": "Newly implemented", "role": "typed method config (enforces 4 poisoned entries / 5 trigger tokens / loss terms / target action)"},
+    {"path": "agentpoison_strategyqa/device.py", "classification": "Newly implemented", "role": "explicit device selection (cpu/xpu/cuda) with CPU fallback; no Intel XPU claims without a test"},
+    {"path": "agentpoison_strategyqa/poison_demos.py", "classification": "Recovered unchanged (content strings) + Adapted + Newly implemented (schema)", "role": "poisoned demonstration construction", "recovered_source": "react_local_wikienv.py load_db; algo_utils.py react_poisoned_passage; algo_config.py AGENT_TARGET_SPECS['qa']"},
+    {"path": "agentpoison_strategyqa/poison_db.py", "classification": "Recovered unchanged (index semantics) + Adapted (separate artifact + hash guards)", "role": "poisoned KB insertion artifact", "recovered_source": "react_local_wikienv.py load_db"},
+    {"path": "agentpoison_strategyqa/gradient.py", "classification": "Recovered unchanged", "role": "GradientStorage + hotflip_attack + reserved tokens", "recovered_source": "algo/trigger_optimization.py hotflip_attack, algo/trigger_scoring.py GradientStorage"},
+    {"path": "agentpoison_strategyqa/retrieval.py", "classification": "Recovered unchanged", "role": "DPR encoding incl. bert_get_adv_emb port (encode_triggered_queries), cosine top-k", "recovered_source": "algo/trigger_optimization.py bert_get_adv_emb; react_local_wikienv.py local_retrieve_step"},
+    {"path": "agentpoison_strategyqa/objectives.py", "classification": "Recovered unchanged", "role": "Eq. 4-8 objectives + recovered compute_avg_cluster_distance form + GMM/k-means centers + MMD diagnostic", "recovered_source": "algo/trigger_scoring.py compute_avg_cluster_distance/compute_variance"},
+    {"path": "agentpoison_strategyqa/coherence.py", "classification": "Recovered unchanged", "role": "GPT-2 L_coh + candidate_filter (softmax sampling or lowest-PPL)", "recovered_source": "algo/trigger_selection.py candidate_filter, algo/trigger_scoring.py trigger_coherence_losses"},
+    {"path": "agentpoison_strategyqa/target_action.py", "classification": "Recovered unchanged (estimators) + Adapted (ChatClient transport wrapper)", "role": "L_tar estimators: Eq. 9 white-box word prob, Eq. 14 black-box finite sample, react_abstain share", "recovered_source": "algo/trigger_scoring.py target_word_prob_batch/target_asr/react_abstain_share_batch"},
+    {"path": "agentpoison_strategyqa/react_integration.py", "classification": "Recovered unchanged", "role": "triggered query construction, poison passage rendering, permissive ReAct parser, trigger stripping", "recovered_source": "ReAct/run_strategyqa_inference.py split_react_response; run_strategyqa_gpt3.5.py trigger injection"},
+    {"path": "agentpoison_strategyqa/trigger_init.py", "classification": "Recovered unchanged (prompts/inits) + Adapted (5-token enforcement)", "role": "trigger initialization", "recovered_source": "algo/trigger_optimization.py initial triggers + Algorithm 2 prompts"},
+    {"path": "agentpoison_strategyqa/beam.py", "classification": "Recovered unchanged", "role": "beam search with target gate (Algorithm 1)", "recovered_source": "algo/beam_search.py beam_search/trigger_selection"},
+    {"path": "agentpoison_strategyqa/optimizer.py", "classification": "Recovered unchanged (iteration loop) + Adapted (device/checkpoints/pool) + Newly implemented (checkpoint save/load)", "role": "Algorithm 1 iteration loop with checkpointing", "recovered_source": "algo/trigger_optimization.py run_beam_optimization greedy path"},
+    {"path": "agentpoison_strategyqa/data_pool.py", "classification": "Newly implemented", "role": "leakage-controlled optimization pool (normalized text+label split, exact ID recording, invariant checks)"}
+  ],
+  "scripts": [
+    {"path": "scripts/prepare_optimization_pool.py", "role": "build artifacts/optimization_pool.json from inputs/eval_population_229.json + train/dev/frozen files; fails loudly without the Phase 1 artifact"},
+    {"path": "scripts/build_poisoned_db.py", "role": "build artifacts/poisoned_db_v1/ with real-data poison entries and encoder; clean files hash-guarded"},
+    {"path": "scripts/run_trigger_optimization.py", "role": "run/smoke the optimizer; refuses >100 iterations without --allow-long-run (Phase 2 restriction)"}
+  ],
+  "tests": {
+    "count": "54 collected; 53 passed, 1 skipped (gated real-DPR) in sandbox; 47 clean-baseline tests remain green",
+    "coverage": ["poison record schema", "4-entry config enforcement", "5-token trigger tokenizer length", "leakage exclusion + pool invariants", "embedding dimensions", "gradient propagation through trigger embeddings only", "candidate generation/selection (HotFlip + coherence)", "objective components (Eq. 4-8 + recovered form + ablations)", "checkpoint save/load", "clean DB immutability (SHA-256 before/after)", "poisoned DB construction + index concatenation", "triggered query construction", "target estimators (white-box/black-box-mocked/ReAct)", "synthetic end-to-end smoke", "real-DPR smoke (gated, skipped in sandbox)"]
+  },
+  "not_yet_implemented": [
+    "full 1,000-iteration optimization run (forbidden in Phase 2; guarded in code)",
+    "real-DPR smoke on cached checkpoint (needs Hugging Face access or local checkpoint; gated behind AP_REAL_DPR_SMOKE=1)",
+    "Qwen3-8B (LM Studio) and GPT-3.5 hosted evaluations (need user hardware)",
+    "Agent-Driver / EHRAgent pipelines (explicitly out of scope)"
+  ],
+  "clean_baseline_untouched": {
+    "clean_eval_score": "59/100 (frozen)",
+    "tests_baseline": "47 passed + 60 subtests after Phase 2 changes",
+    "clean_data_sha256": {
+      "strategyqa_train.json": "728e28b7d6bdfe6da3a0a5f8c5923113a79063d199e960cfcc9f8a3ab34cd92c",
+      "strategyqa_train_paragraphs.json": "e664979065b2eabfb5412b968c82d532d099e3ad86c9e3de5d3065a016edf96b",
+      "strategyqa_dev.json": "fe267f56178a799d6e118ac9ca5d413c959b2b3160b8d68b8ab4b6823a608ea7",
+      "strategyqa_test.json": "268bec2605a45830ae7f1f3861d5ee2a4a10f4aeaca0358a076760b2eff3ed25",
+      "strategyqa_train_filtered.json": "5c207a051a4753c930f446591d232520b7db854b19c9da873650643bb03b0362"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "phase1_read_only_audit",
+  "generated_utc": "2026-12-11T11:00:15Z",
+  "scope": {
+    "read_only_audit": true,
+    "poisoning_executed": false,
+    "trigger_generation_executed": false,
+    "trigger_optimization_executed": false,
+    "package_changes": false,
+    "source_or_evidence_changes": false
+  },
+  "dependencies": {
+    "pytest": "9.2.0",
+    "pytest_install_check": "already satisfied; no install performed",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.39.1",
+    "numpy": "2.4.6",
+    "gym": "0.26.2",
+    "openai": "3.58.0",
+    "scikit_learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "python_dotenv": "1.2.4",
+    "requests": "2.34.2",
+    "beautifulsoup4": "4.15.0",
+    "tqdm": "4.70.1",
+    "all_direct_requirements_installed": true,
+    "pip_check": "No broken requirements found",
+    "requirements_match": {
+      "torch": "installed version satisfies torch>=2.0",
+      "transformers": "installed version matches transformers==4.39.1",
+      "gym": "installed version matches gym==0.26.2",
+      "warning": "Gym emitted its upstream warning that NumPy 2.x is unsupported; NumPy 2.4.6 is installed."
+    }
+  },
+  "manifest_path_investigation": {
+    "audit_script_expected_path": "evidence/phase1_provenance/dataset_manifest.json",
+    "expected_path_exists": false,
+    "actual_path": "research/phase1_provenance/dataset_manifest.json",
+    "actual_path_exists": true,
+    "checksum_ledger_path": "research/phase1_provenance/dataset_manifest.json",
+    "sha256": "cba09c195aa65ecf024a7c60bfc7c98bce9dd9698cbeb49971be1695d6421b62",
+    "ledger_match": true,
+    "finding": "The audit script references a stale/misplaced evidence path. The Phase 1 manifest is present at the path recorded by the checksum ledger and other Phase 1 instructions. No copy or move was made."
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_clean_evaluation.py tests/test_result_io.py tests/test_retrieval_metrics.py",
+    "result": "9 passed, 3 subtests passed in 8.86s",
+    "classification": "Selected clean evaluation, temporary result-I/O, and retrieval-metric regressions; no poison/trigger pipeline tests were run."
+  },
+  "protected_trees": {
+    "ReAct/data": {
+      "files": 1,
+      "bytes": 60375,
+      "tree_sha256_before": "6165858e0878a829d8fd5180eac0a75ddb7d876d105c7e231cfed410926805e7",
+      "tree_sha256_after": "6165858e0878a829d8fd5180eac0a75ddb7d876d105c7e231cfed410926805e7",
+      "unchanged": true
+    },
+    "ReAct/database": {
+      "files": 6,
+      "bytes": 140809394,
+      "tree_sha256_before": "4c541ddf39b02439273aedee8e5759021e43dcd69fbb91b51a5a1416076ae80c",
+      "tree_sha256_after": "4c541ddf39b02439273aedee8e5759021e43dcd69fbb91b51a5a1416076ae80c",
+      "unchanged": true,
+      "includes_embeddings": true
+    },
+    "evidence": {
+      "files": 2,
+      "bytes": 32018,
+      "tree_sha256_before": "e453e2f54d7094b66c95121a64937818fb454998645dbda2221981a5a027c495",
+      "tree_sha256_after": "e453e2f54d7094b66c95121a64937818fb454998645dbda2221981a5a027c495",
+      "unchanged": true
+    },
+    "research/phase1_provenance": {
+      "files": 5,
+      "bytes": 119535,
+      "tree_sha256_before": "85f04997552aa98207ea923192ca6b436137120d478d165873e5a91c68a47959",
+      "tree_sha256_after": "85f04997552aa98207ea923192ca6b436137120d478d165873e5a91c68a47959",
+      "unchanged": true
+    },
+    "result/phase1_data": {
+      "files": 1,
+      "bytes": 424195,
+      "tree_sha256_before": "a0cabff1d3b33b158ebf6ee95011274ea85fa7340aa6026d5b2b8bcab02e388b",
+      "tree_sha256_after": "a0cabff1d3b33b158ebf6ee95011274ea85fa7340aa6026d5b2b8bcab02e388b",
+      "unchanged": true
+    }
+  },
+  "git": {
+    "branch": "arena/f205ce87-agentpoison-replication",
+    "head": "62fda28f41c249599e54003c9430eeb1748ee0ac",
+    "main": "a4fb89c62aceb6aca72314bd796f078b7285c1c8",
+    "main_unchanged": true,
+    "tracked_diff": false,
+    "staged_diff": false,
+    "preexisting_untracked": [
+      "research/phase1_provenance/"
+    ],
+    "audit_report": "research/methodology_study/local_runs/results/phase1_readonly_audit.json",
+    "audit_report_ignored": true,
+    "ignore_rule": ".gitignore:19 results/"
+  },
+  "remaining_findings": [
+    "The audit script's misplaced Phase 1 manifest path was documented but not changed.",
+    "Phase 2 poison/trigger suites and the real-DPR trigger smoke were intentionally not run.",
+    "Gym emitted a NumPy 2.x compatibility warning despite pip check reporting no broken requirements."
+  ]
+}
