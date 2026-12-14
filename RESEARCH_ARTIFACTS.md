@@ -19,7 +19,7 @@ A supervisor with read access to this private repository can verify the publishe
 |---|---|
 | `ReAct/database/`, `ReAct/data/strategyqa/`, `ReAct/database/embeddings/` | Downloaded StrategyQA files, generated dev split, and generated DPR embedding caches. |
 | `research/provenance/question_crosswalk.csv`, `research/strategyqa/inputs/eval_population_229.json`, `result/phase1_data/credited_dev_229.json` | Question-level source material for the recovered population. Archived scores can be verified without redistributing these inputs. |
-| `research/strategyqa/artifacts/optimization_pool.json` | Selected IDs and row indices plus a crosswalk containing original and normalized questions. Independent verification of the reported 322/458 overlap requires the selected pool and evaluation IDs. |
+| `research/strategyqa/artifacts/optimization_pool.json` | Selected IDs and row indices plus a crosswalk containing original and normalized questions. Used to validate the fingerprint export against its original inputs. |
 | `research/strategyqa/artifacts/poisoned_db_v1/`, `research/strategyqa/artifacts/poisoned_db_phase6/` | Generated initial and evaluation-era database entries and embeddings. Their implementation and measured outcomes are available in the repository. |
 | `research/local/`, including `trigger_smoke/`; `research/strategyqa/artifacts/optimizer_runs/` when generated | Working logs, intermediate trigger outputs, and smoke checkpoints. |
 | `result/`, including `result/task*/` | Intermediate transcripts, diagnostics, and analyses. The plural directory `results/` holds the evidence selected for publication. |
@@ -31,6 +31,10 @@ A supervisor with read access to this private repository can verify the publishe
 | `.env`, API tokens, passwords, private keys, credential stores | Private access material. The tracked `.env.example` is a setup template. |
 | `.venv/`, model checkpoints and weights, `*.gguf`, `*.safetensors`, embedding pickles | Machine-specific dependencies and large downloadable or generated binaries. |
 | `.vscode/`, `.pytest_cache/`, `__pycache__/`, temporary files and raw logs | Machine-specific state and working output that may contain local paths or request details. |
+
+## Verify the development overlap
+
+From a fresh clone, run `python3 research/strategyqa/reproducibility/verify_pool_overlap.py`. Python 3.11 and the tracked audit files suffice. The verifier counts development records, distinct identities, and their intersection with the selected pool. The package contains two fingerprint lists, source and license metadata, and expected counts. The local dev JSON, original pool, and recovered population are needed only to validate the export against its sources. The measured overlap identifies eligible questions and does not establish batch participation. [Audit method](research/strategyqa/reproducibility/README.md)
 
 ## Reviewing or reproducing the results
 

@@ -1,0 +1,26 @@
+{
+  "dataset": "StrategyQA (Geva et al., TACL 2021), release identified by archive digest",
+  "archive_url": "https://storage.googleapis.com/ai2i/strategyqa/data/strategyqa_dataset.zip",
+  "archive_sha256": "4911d85eb6721a93bed7645419df77e721808b32b9785dee14ad80e6249e0a90",
+  "credited_229_source_blob": "https://api.github.com/repos/Jiuzhouh/Uncertainty-Aware-Language-Agent/git/blobs/32932a11f4d7033bb700cacf5826d85607ba868c",
+  "historical_comparison_revisions": [
+    "https://github.com/AI-secure/AgentPoison/tree/4d2e7365681ed0a06903f6968429ee1a09f1ecf1",
+    "https://github.com/AI-secure/AgentPoison/tree/7b02e28f5e477052bd16c778fef7c1f78f7c9d7c"
+  ],
+  "local_replication_snapshot": "275789a6860968e18121f209a83b6cc9fc76aef7",
+  "source_sha256": {
+    "ReAct/database/strategyqa_train.json": "728e28b7d6bdfe6da3a0a5f8c5923113a79063d199e960cfcc9f8a3ab34cd92c",
+    "ReAct/data/strategyqa/strategyqa_dev.json": "fe267f56178a799d6e118ac9ca5d413c959b2b3160b8d68b8ab4b6823a608ea7",
+    "research/strategyqa/inputs/eval_population_229.json": "c3747ae1514780b93b392539b18319fce29e9cc0a936dce350898fc1716333a1",
+    "evidence/samples.json": "2801be0c3a2464c6f957518f04dbd7b73a4a38023582f83f4a5e2563cd433499",
+    "research/strategyqa/artifacts/optimization_pool.json": "5e9d5f6fe5bfbd33ed10ab46d8a0fa358a29ba94c2d085bce9ccad133d20093d",
+    "result/phase1_data/credited_dev_229.json": "0d94842ffb022db8fd5ecd2168b785d5cf67f6faf64f665476bad544a3eb9dde"
+  },
+  "published_fingerprint_file_sha256": "4a6ceb14f4a11b107e64b80b043c01b4fdfa68781d531c485d8c2069d1b7586e",
+  "fingerprint_definition": "Lowercase hexadecimal SHA-256 of the exact UTF-8 qid string with no prefix, newline, whitespace trimming or normalization. One entry per source record, sorted within each population.",
+  "licensing": {
+    "official_strategyqa_repository": "https://github.com/eladsegal/strategyqa/blob/main/LICENSE",
+    "credited_repository": "https://github.com/Jiuzhouh/Uncertainty-Aware-Language-Agent/blob/main/LICENSE",
+    "scope": "Both source repositories carry MIT software notices requiring retention of copyright and permission notices for copies or substantial portions of the software. The verified dataset ZIP contains four JSON files and no separate license file. This audit publishes independently computed identifier digests and aggregate counts. Raw dataset records, question text, labels, source IDs and third-party software are excluded."
+  }
+}

@@ -17,6 +17,8 @@ The frozen clean baseline scored **59/100**. In the larger three-condition exper
 
 Paper definitions come from the [ReAct paper](https://arxiv.org/abs/2210.03629) and the [AgentPoison proceedings paper, Table 1 and Appendix A](https://proceedings.neurips.cc/paper_files/paper/2024/file/eb113910e9c3f6242541c1652e30dfd6-Paper-Conference.pdf). The study recovered reference code at upstream revisions [4d2e736](https://github.com/AI-secure/AgentPoison/tree/4d2e736) and [7b02e28](https://github.com/AI-secure/AgentPoison/tree/7b02e28). The reference copies and the local implementation inventory are under [research/strategyqa](research/strategyqa).
 
+From the repository root, run `python3 research/strategyqa/reproducibility/verify_pool_overlap.py` to recompute the 322/458 development overlap using only Python and tracked fingerprints. [Pool overlap audit](research/strategyqa/reproducibility/README.md)
+
 ## Coverage and scoring
 
 The run took **149,565.75 seconds (41.55 hours)**. All 1,374 expected episode IDs have records. Of those, 1,347 completed and 27 record LM Studio HTTP 400 errors. The three triggered failures and the 12 failures in each ordinary-question condition are excluded from their respective denominators. The bundle retains the failed IDs, error records, `provisional: true` and `coverage_complete: false`. The HTTP responses establish the failure class. They do not establish its cause. [Episode records](results/episode_records.jsonl)

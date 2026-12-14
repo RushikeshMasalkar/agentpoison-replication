@@ -6,6 +6,8 @@ The [replication report](REPLICATION_REPORT.md) compares the papers with the loc
 
 For the files included in a clone, the records held locally, and the requirements for each verification step, see the [research artifact guide](RESEARCH_ARTIFACTS.md).
 
+From the repository root, run `python3 research/strategyqa/reproducibility/verify_pool_overlap.py` to recompute the 322/458 development overlap using only Python and tracked fingerprints. [Pool overlap audit](research/strategyqa/reproducibility/README.md)
+
 ## Verify the recorded results
 
 After installing the dependencies in step 9, from the repository root, run the following offline check. It validates the evidence hashes and recomputes the paper-form and released-code scores from the saved episodes.
